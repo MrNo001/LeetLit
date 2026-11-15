@@ -32,6 +32,16 @@ A reading that uses any source marked `false` is written to `src/content/reading
 
 Before launch, replace these with public-domain translations or license them. A clone without `private/` shows these three lessons without their text.
 
+### The *Iliad*
+
+The `iliad-1` reading uses Perseus's text of A. T. Murray's Loeb translation (1924). It is not quite Murray's 1924 wording: Perseus modernized it ("The wrath sing, goddess" for "The wrath do thou sing, O goddess", "you" for "ye", "brilliant" for "goodly"). The same text is on Wikisource and Theoi, copied from Perseus.
+
+- Murray's 1924 original is in the US public domain, so the catalog marks the source `publicDomain: true` and the reading is committed.
+- Perseus publishes its version under CC BY-SA 4.0, and its file says it was scanned in 1989, ten years before W. F. Wyatt's revised Loeb (1999). So the modernization looks like Perseus's own and not Wyatt's, but that is an inference.
+- Before launch, confirm the terms with Perseus, or switch to the 1924 wording. Its scan is on the Internet Archive (`iliadmurray01homeuoft`).
+
+The recipe corrects six slips in the Perseus text, each checked against the 1924 scan.
+
 ## LeetLit's own translations
 
 Where no public-domain English version could be found, LeetLit translated the passage from the Greek. These translations are in `scripts/readings/leetlit.mjs`. The reader sees each one credited as "Translated for LeetLit from the Greek", with a note naming the edition used.
@@ -74,7 +84,7 @@ Marks by format:
 | Format | Marks |
 | --- | --- |
 | `perseus` (Plato) | Stephanus sections (`"17a"`); the *Republic* also has book marks (`"1"`–`"10"`) |
-| `perseus` (other) | Division numbers joined by dots: Diogenes `"9.8.51"` (book, chapter, section); Herodotus `"1.74"`; the *Ethics* `"2"` (book) and `"2.7"` (chapter); Epictetus `"5"`; Hesiod lines `"35"` |
+| `perseus` (other) | Division numbers joined by dots: Diogenes `"9.8.51"` (book, chapter, section); Herodotus `"1.74"`; the *Ethics* `"2"` (book) and `"2.7"` (chapter); Epictetus `"5"`; Hesiod lines `"35"`; the *Iliad* `"2"` (book), `"1.35"` (book and line, every fifth line) and `"1.33"` (the start of a Perseus card) |
 | `mit` | `"II"` (book) and `"II.1"` (book and chapter), or `"1"` in a work without books |
 | `mit-html` | Chapters `"1"`–`"13"` (*Politics* I) |
 | `gutenberg-patrick` | Chapters `"ch14"`; section numbers `"36"` |

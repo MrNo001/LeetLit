@@ -1,6 +1,11 @@
 # LeetLit (prototype)
 
-A NeetCode-style learning platform for philosophy, literature and art. This prototype has one roadmap, **Greek Philosophy**: 13 topics and 32 lessons, from the Presocratics to the Hellenistic schools. It shows what the UI looks like and how lessons are presented.
+A NeetCode-style learning platform for philosophy, literature and art. This prototype has two roadmaps:
+
+- **Greek Philosophy**: 13 topics and 32 lessons, from the Presocratics to the Hellenistic schools.
+- **Literature**: its first lesson so far, Homer's *Iliad* Book 1.
+
+It shows what the UI looks like and how lessons are presented.
 
 ## Run it
 
@@ -24,9 +29,9 @@ The source texts are git-ignored. After cloning, run `npm run sources` and then 
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Roadmap cards. Greek Philosophy is live; Literature and Art are "coming soon". |
-| `/tracks/greek-philosophy` | The roadmap tree. Fundamentals are at the top and later topics build on them. Click a topic to open its lessons. `?topic=<id>` links straight to one topic. |
-| `/tracks/greek-philosophy/<lessonId>` | A lesson: introduction, reading, the text (with reference numbers in the margin and each breakdown part marked), breakdown by section, questions, then mark complete and previous/next. |
+| `/` | Roadmap cards. Greek Philosophy and Literature are live; Art is "coming soon". |
+| `/tracks/<trackId>` | The roadmap tree (`greek-philosophy`, `literature`). Fundamentals are at the top and later topics build on them. Click a topic to open its lessons. `?topic=<id>` links straight to one topic. |
+| `/tracks/<trackId>/<lessonId>` | A lesson: introduction, reading, the text (with reference numbers in the margin and each breakdown part marked), breakdown by section, questions, then mark complete and previous/next. |
 | `/companions/theogony-family-tree` | An interactive family tree of the gods in Hesiod's *Theogony*, linked from that lesson's reading. The tree is a self-contained page in `public/embeds/theogony-family-tree/`, shown in an iframe so its styles and scripts stay separate from the app's. |
 
 ## Structure
@@ -39,6 +44,7 @@ src/
     types.ts              the content model
     tracks.ts             track registry, plus checks that run at build time
     greek-philosophy/     one file per roadmap topic
+    literature/           the same, for the Literature roadmap
     readings/             each lesson's text, built by npm run readings
       private/            texts still in copyright (git-ignored)
   lib/
@@ -58,14 +64,14 @@ sources/
 
 ## Editing content
 
-- **Topics.** Each topic is one file in `src/content/greek-philosophy/`, registered in `index.ts`.
+- **Topics.** Each topic is one file in its track's folder (`src/content/greek-philosophy/`, `src/content/literature/`), registered in that folder's `index.ts`. Tracks are registered in `tracks.ts`.
   - `position: { x, y }` places it on the grid: `x` is the column (0–2) and `y` is the row.
   - `requires` lists the topics it builds on. These draw the edges of the tree.
 - **Ids.** Topic and lesson ids are permanent, because progress (and later, account data) refers to them. Titles can change freely; ids should not.
 - **Markup.** Text fields support `*italic*` and `**bold**`.
 - **Reading text.** Each lesson's text is built from the downloaded sources by a recipe in `scripts/readings/recipes/`; see `sources/README.md`. The reading card marks a translation "Shown below" when its translator and year match a source of the text.
 - **Companions.** Add `companions: [{ title, description, href }]` to a lesson's `reading` to link an interactive aid, such as the Theogony family tree, from the reading card.
-- **Breakdown locators.** These use the reading's standard reference system (Stephanus, Bekker or Diels–Kranz numbers), so they line up with any translation.
+- **Breakdown locators.** These use the reading's standard reference system (Stephanus, Bekker, Diels–Kranz or line numbers), so they line up with any translation.
 - **Build-time checks.** `tracks.ts` stops the build if a lesson id appears twice or a `requires` entry points to a topic that doesn't exist.
 - **What reaches the browser.** Client components receive only lesson summaries (`summarizeNodes`), never full lesson bodies.
 
@@ -99,6 +105,7 @@ These are designed for but not built yet.
 ## Known gaps
 
 - Three lessons use translations still in US copyright (Shorey's *Republic* VI–X, 1935, and J. A. Smith's *De Anima*, 1931). They are for private study only, and must be replaced or licensed before launch. See `sources/README.md`.
+- The *Iliad* text is Perseus's lightly modernized version of Murray's 1924 Loeb translation ("you" for "ye"). Murray's original is public domain; Perseus publishes its version under CC BY-SA 4.0. Confirm the terms before launch, or switch to the 1924 wording. See `sources/README.md`.
 - Some passages are LeetLit's own translations from the Greek, made where no public-domain English version could be found. A classicist should check them.
 - Copyright status for translations is given for the United States only.
 - Lesson content is a first draft. Before launch, an editor should check summaries and locators against the texts.
