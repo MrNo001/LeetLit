@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tracks } from "@/content/tracks";
 import { PlanPreview } from "./PlanPreview";
 import styles from "./SiteHeader.module.css";
 
@@ -14,7 +15,11 @@ export function SiteHeader() {
         </Link>
         <nav className={styles.nav} aria-label="Main">
           <Link href="/">Roadmaps</Link>
-          <Link href="/tracks/greek-philosophy">Greek Philosophy</Link>
+          {tracks.map((track) => (
+            <Link key={track.id} href={`/tracks/${track.id}`} className={styles.trackLink}>
+              {track.title}
+            </Link>
+          ))}
         </nav>
         <div className={styles.account}>
           <PlanPreview />

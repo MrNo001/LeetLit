@@ -67,6 +67,12 @@ export const catalog = [
     author: "Hesiod", work: "Theogony",
     translator: "Hugh G. Evelyn-White", title: "Hesiod, the Homeric Hymns and Homerica (Loeb Classical Library)", year: 1914, publicDomain: true,
   }),
+  // Literature. Perseus's Murray is lightly modernized ("you" for "ye", "brilliant" for "goodly"); the note says so.
+  perseus("homer-iliad", "tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml", {
+    author: "Homer", work: "Iliad",
+    translator: "A. T. Murray", title: "Homer, The Iliad (Loeb Classical Library)", year: 1924, publicDomain: true,
+    note: "Murray’s 1924 translation is in the public domain. The Perseus text modernizes some of its wording (“you” for “ye”, “brilliant” for “goodly”); Perseus publishes it under CC BY-SA 4.0.",
+  }),
   perseus("herodotus", "tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml", {
     author: "Herodotus", work: "Histories",
     translator: "A. D. Godley", title: "Herodotus (Loeb Classical Library)", year: 1920, publicDomain: true,

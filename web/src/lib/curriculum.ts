@@ -37,6 +37,13 @@ export function trackStats(track: Track) {
   };
 }
 
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+
+/** "13 topics · 32 lessons · about 17 hours", in the singular where a count is one. */
+export function statsLine({ topics, lessons, hours }: ReturnType<typeof trackStats>) {
+  return `${count(topics, "topic")} · ${count(lessons, "lesson")} · about ${count(Math.max(hours, 1), "hour")}`;
+}
+
 // View models: the slices of content handed to client components. Keeping them
 // small keeps lesson bodies (and, later, licensed texts) out of the browser bundle.
 

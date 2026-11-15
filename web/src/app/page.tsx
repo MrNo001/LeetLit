@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TrackProgress } from "@/components/TrackProgress";
 import { tracks, upcomingTracks } from "@/content/tracks";
-import { trackStats } from "@/lib/curriculum";
+import { statsLine, trackStats } from "@/lib/curriculum";
 import styles from "./home.module.css";
 
 export default function HomePage() {
@@ -36,9 +36,7 @@ export default function HomePage() {
                 <span className={styles.discipline}>{track.discipline}</span>
                 <h3 className={styles.cardTitle}>{track.title}</h3>
                 <p className={styles.cardText}>{track.tagline}</p>
-                <p className={styles.stats}>
-                  {stats.topics} topics · {stats.lessons} lessons · about {stats.hours} hours
-                </p>
+                <p className={styles.stats}>{statsLine(stats)}</p>
                 <TrackProgress lessonIds={stats.lessonIds} className={styles.cardProgress} />
               </Link>
             );

@@ -34,13 +34,16 @@ const hasWords = (para) => para?.segs.some((seg) => seg.text?.replace(/[“”�
  * - sections: show Stephanus-style section milestones (unit="section") as references.
  * - bekker: show Bekker page and line milestones as references.
  * - lines: treat <l n="…"> as numbered prose groups (Hesiod), not verse.
- * - paragraphs: "milestones" where <milestone unit="para"/> marks the paragraphs and each <p> only holds a section (Herodotus).
+ * - lineMarks: show <milestone unit="line"/> as line numbers, marked "<book>.<line>" (the Iliad).
+ * - paragraphs: "milestones" where <milestone unit="para"/> marks the paragraphs and each <p> only holds a section (Herodotus);
+ *   "newlines" where each <p> holds a whole card and a line break in the narrative starts a new paragraph (the Iliad).
  * - runOn: join a paragraph that stops mid-sentence to the next, where sections were encoded as paragraphs.
  * - divs: { [subtype]: { label?: (path) => string, heading?: (path) => string } } for textpart divs.
  */
 export function parsePerseus(xml, options = {}) {
-  const { sections = false, bekker = false, lines = false, paragraphs = "p", runOn = false, divs = {} } = options;
+  const { sections = false, bekker = false, lines = false, lineMarks = false, paragraphs = "p", runOn = false, divs = {} } = options;
   const byMilestone = paragraphs === "milestones";
+  const byNewline = paragraphs === "newlines";
   const body = xml.slice(xml.indexOf("<body"));
   const b = new Builder();
   const path = [];
@@ -78,6 +81,19 @@ export function parsePerseus(xml, options = {}) {
   for (const token of walk(body, { skip })) {
     const { kind, name, attrs = {} } = token;
     if (kind === "text") {
+      // Outside quotation, a line break followed by more narrative is where the translation's paragraph ends.
+      if (byNewline && quoteDepth === 0 && !verse && b.cur && /\n\s*\S/.test(token.text)) {
+        const [head, ...rest] = token.text.split(/\n(?=\s*\S)/);
+        afterNote = false;
+        b.text(head.replace(/\s+/g, " "), em > 0);
+        for (const piece of rest) {
+          if (hasWords(b.cur)) resume();
+          b.text(piece.replace(/\s+/g, " "), em > 0);
+        }
+        lineText = true;
+        lastText = rest.at(-1);
+        continue;
+      }
       let text = token.text.replace(/\s+/g, " ");
       if (afterNote && text) {
         if (/^[\p{L}\d“‘(]/u.test(text) && /[\p{L}\d.,;:!?)”’]$/u.test(lastText)) text = ` ${text}`;
@@ -155,6 +171,11 @@ export function parsePerseus(xml, options = {}) {
         case "milestone": {
           const unit = attrs.unit;
           if (unit === "section" && sections) b.mark(attrs.n, attrs.n);
+          else if (unit === "line" && lineMarks) {
+            // The milestones sit between words with no space around them ("fulfillment,<milestone/>from").
+            b.text(" ", em > 0);
+            b.mark(`${path[0]}.${attrs.n}`, attrs.n);
+          }
           else if (unit === "para") {
             if (hasWords(b.cur)) {
               b.close();

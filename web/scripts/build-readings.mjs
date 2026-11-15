@@ -54,6 +54,7 @@ function loadContent() {
 const PERSEUS_OPTIONS = {
   "diogenes-laertius": { runOn: true, divs: { section: { label: (p) => p.at(-1) } } },
   "hesiod-theogony": { lines: true },
+  "homer-iliad": { lineMarks: true, paragraphs: "newlines", divs: { book: { heading: (p) => `Book ${toRoman(Number(p[0]))}` } } },
   // Chapters carry their full number in the margin and sections after the first their own ("1.74", "2", "3").
   herodotus: {
     paragraphs: "milestones",

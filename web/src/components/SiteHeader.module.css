@@ -46,8 +46,19 @@
   color: var(--text-muted);
 }
 
+.nav a {
+  white-space: nowrap;
+}
+
 .nav a:hover {
   color: var(--text);
+}
+
+/* With more than one roadmap the links crowd the plan switch; "Roadmaps" still lists them all. */
+@media (max-width: 860px) {
+  .trackLink {
+    display: none;
+  }
 }
 
 .account {

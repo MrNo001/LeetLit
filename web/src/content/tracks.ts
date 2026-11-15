@@ -1,15 +1,10 @@
 import { greekPhilosophy } from "./greek-philosophy";
+import { literature } from "./literature";
 import type { Track, UpcomingTrack } from "./types";
 
-export const tracks: Track[] = [greekPhilosophy];
+export const tracks: Track[] = [greekPhilosophy, literature];
 
 export const upcomingTracks: UpcomingTrack[] = [
-  {
-    id: "literature",
-    discipline: "literature",
-    title: "Literature",
-    tagline: "Close reading, period by period, from Homer to the moderns.",
-  },
   {
     id: "art",
     discipline: "art",

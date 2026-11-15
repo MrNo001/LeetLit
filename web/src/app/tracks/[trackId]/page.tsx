@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Roadmap } from "@/components/roadmap/Roadmap";
 import { tracks } from "@/content/tracks";
-import { getTrack, summarizeNodes, trackStats } from "@/lib/curriculum";
+import { getTrack, statsLine, summarizeNodes, trackStats } from "@/lib/curriculum";
 import styles from "./track.module.css";
 
 interface TrackPageProps {
@@ -29,9 +29,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
         <p className={styles.kicker}>{track.discipline} roadmap</p>
         <h1 className={styles.title}>{track.title}</h1>
         <p className={styles.description}>{track.description}</p>
-        <p className={styles.stats}>
-          {stats.topics} topics · {stats.lessons} lessons · about {stats.hours} hours of reading
-        </p>
+        <p className={styles.stats}>{statsLine(stats)} of reading</p>
       </header>
       <Roadmap trackId={track.id} columns={track.columns} nodes={summarizeNodes(track)} />
     </>
