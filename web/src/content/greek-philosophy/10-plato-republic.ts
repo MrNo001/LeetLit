@@ -22,7 +22,6 @@ export const platoRepublic: RoadmapNode = {
       id: "republic-1-2",
       title: "Republic I–II: Why Be Just?",
       minutes: 60,
-      access: "free",
       intro: [
         "The *Republic* opens with a casual conversation at the house of the old merchant Cephalus and becomes a ten-book investigation of justice. Book I tests and refutes three traditional answers, ending with the sophist Thrasymachus' claim that justice is simply the advantage of the stronger.",
         "Book II then sets the challenge the rest of the work must meet: show that justice is worth having for its own sake, even if it brought no rewards at all.",
@@ -83,7 +82,6 @@ export const platoRepublic: RoadmapNode = {
       id: "republic-2-4",
       title: "Republic II–IV: The City and the Soul",
       minutes: 75,
-      access: "free",
       intro: [
         "To find justice in a single soul, Socrates proposes looking first at a whole city, where justice is written in larger letters. He builds one in speech, from a simple community of craftsmen to a city with a class of guardians whose education in stories, music and physical training is planned in detail.",
         "Once the city's four virtues have been found, he turns to the soul and argues that it, too, has three parts, so that justice is the same in both: each part doing its own work.",
@@ -147,7 +145,6 @@ export const platoRepublic: RoadmapNode = {
       id: "republic-5-7",
       title: "Republic V–VII: Philosophers, the Sun, the Line and the Cave",
       minutes: 90,
-      access: "free",
       intro: [
         "Pressed by his friends, Socrates faces three 'waves' of objection: women guardians, the abolition of the family among the guardians, and the most shocking of all, that cities will have no rest from evils until philosophers rule.",
         "Explaining what a philosopher is leads to the heart of Plato's metaphysics: the difference between knowledge and opinion, the Form of the Good, and three linked images, the Sun, the Divided Line and the Cave.",
@@ -211,7 +208,6 @@ export const platoRepublic: RoadmapNode = {
       id: "republic-8-10",
       title: "Republic VIII–X: Decline, Happiness and the Myth of Er",
       minutes: 75,
-      access: "pro",
       intro: [
         "Having described the best city and the best soul, Plato traces their corruption through four worse forms, timocracy, oligarchy, democracy and tyranny, each matched by a type of person.",
         "He then gives three proofs that the just person is happier than the tyrant, banishes imitative poetry from the city, and closes the whole work with a myth about how souls choose their next lives.",

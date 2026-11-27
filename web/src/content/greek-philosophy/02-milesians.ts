@@ -14,7 +14,6 @@ export const milesians: RoadmapNode = {
       id: "thales",
       title: "Thales: Everything Is Water",
       minutes: 20,
-      access: "free",
       intro: [
         "Thales of Miletus (active around 585 BC) is traditionally the first philosopher. No writing of his survives, and perhaps he wrote none. We know him through anecdotes and through Aristotle, who reports that Thales made water the origin and principle (*archē*) of all things.",
         "That makes this lesson an exercise in reading sources. Aristotle writes more than two centuries after Thales, in his own vocabulary, and openly guesses at Thales' reasons. Keep one question in mind: what makes 'everything is water' a philosophical claim rather than another myth?",
@@ -86,7 +85,6 @@ export const milesians: RoadmapNode = {
       id: "anaximander-anaximenes",
       title: "Anaximander and Anaximenes: The Boundless and Air",
       minutes: 25,
-      access: "free",
       intro: [
         "Anaximander, a younger fellow citizen of Thales, wrote the first known prose book on nature. He refused to make any familiar stuff the origin of things and posited instead the *apeiron*: the boundless, or indefinite. He also argued that the earth hangs unsupported at the center of the cosmos, and gave a naturalistic account of how living things began.",
         "Anaximenes, a generation later, went back to a familiar stuff, air, but added something new: a mechanism. Air thins into fire and thickens into wind, cloud, water, earth and stone. Together the two show early philosophy doing something myth never did: correcting itself.",

@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AccessBadge } from "@/components/Badges";
 import { Breakdown } from "@/components/lesson/Breakdown";
 import { CompleteButton } from "@/components/lesson/CompleteButton";
 import styles from "@/components/lesson/Lesson.module.css";
 import { LessonSidebar } from "@/components/lesson/LessonSidebar";
-import { Paywall } from "@/components/lesson/Paywall";
 import { ReadingCard } from "@/components/lesson/ReadingCard";
 import { ReadingText } from "@/components/lesson/ReadingText";
 import { Inline, Prose, plainText } from "@/components/Prose";
 import { findLesson, getTrack, summarizeLesson } from "@/lib/curriculum";
-import { canAccess } from "@/lib/plan";
-import { hasReadingText, loadReadingText } from "@/lib/readings";
-import { getViewer } from "@/lib/viewer";
+import { loadReadingText } from "@/lib/readings";
 
 interface LessonPageProps {
   params: Promise<{ trackId: string; lessonId: string }>;
@@ -36,13 +32,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
   if (!page) notFound();
   const { track, node, lesson, prev, next } = page;
 
-  // Gate on the server: a locked lesson's breakdown and questions are never sent to the browser.
-  const viewer = await getViewer();
-  const unlocked = canAccess(viewer.plan, lesson.access);
-  const hasQuestions = unlocked && (lesson.questions?.length ?? 0) > 0;
-  // The reading text is lesson content too: it is only read from disk once the lesson is unlocked.
-  const text = unlocked ? await loadReadingText(lesson.id) : undefined;
-  const textStatus = text ? "shown" : !unlocked && (await hasReadingText(lesson.id)) ? "locked" : "missing";
+  const hasQuestions = (lesson.questions?.length ?? 0) > 0;
+  const text = await loadReadingText(lesson.id);
 
   return (
     <div className={styles.layout}>
@@ -69,7 +60,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
               Lesson {node.lessons.indexOf(lesson) + 1} of {node.lessons.length}
             </span>
             <span>About {lesson.minutes} min</span>
-            {lesson.access === "pro" ? <AccessBadge access="pro" /> : <span>Free</span>}
           </div>
         </header>
 
@@ -80,21 +70,17 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
         <section id="reading" className={styles.section}>
           <h2 className={styles.sectionTitle}>Reading</h2>
-          <ReadingCard reading={lesson.reading} text={textStatus} shown={text?.sources} />
+          <ReadingCard reading={lesson.reading} hasText={!!text} shown={text?.sources} />
           {text && <ReadingText text={text} parts={lesson.breakdown} />}
         </section>
 
-        {unlocked ? (
-          <section id="breakdown" className={styles.section}>
-            <h2 className={styles.sectionTitle}>Breakdown</h2>
-            <p className={styles.sectionLede}>
-              The reading, part by part. Read each part first, then use the summary to check what you took from it.
-            </p>
-            <Breakdown sections={lesson.breakdown} linkText={!!text} />
-          </section>
-        ) : (
-          <Paywall partCount={lesson.breakdown.length} questionCount={lesson.questions?.length ?? 0} />
-        )}
+        <section id="breakdown" className={styles.section}>
+          <h2 className={styles.sectionTitle}>Breakdown</h2>
+          <p className={styles.sectionLede}>
+            The reading, part by part. Read each part first, then use the summary to check what you took from it.
+          </p>
+          <Breakdown sections={lesson.breakdown} linkText={!!text} />
+        </section>
 
         {hasQuestions && (
           <section id="questions" className={styles.section}>
@@ -110,7 +96,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         )}
 
         <footer className={styles.footer}>
-          {unlocked && <CompleteButton lessonId={lesson.id} />}
+          <CompleteButton lessonId={lesson.id} />
           <div className={styles.pager}>
             {prev && (
               <Link href={`/tracks/${track.id}/${prev.lesson.id}`} className={styles.pagerLink}>
@@ -142,24 +128,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
               <a href="#text">The text</a>
             </li>
           )}
-          {unlocked ? (
-            <li>
-              <a href="#breakdown">Breakdown</a>
-              <ol>
-                {lesson.breakdown.map((section, i) => (
-                  <li key={i}>
-                    <a href={`#part-${i + 1}`}>
-                      <Inline text={section.title} />
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ) : (
-            <li>
-              <a href="#pro">Breakdown (Pro)</a>
-            </li>
-          )}
+          <li>
+            <a href="#breakdown">Breakdown</a>
+            <ol>
+              {lesson.breakdown.map((section, i) => (
+                <li key={i}>
+                  <a href={`#part-${i + 1}`}>
+                    <Inline text={section.title} />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </li>
           {hasQuestions && (
             <li>
               <a href="#questions">Questions</a>

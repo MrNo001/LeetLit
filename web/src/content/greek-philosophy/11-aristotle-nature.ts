@@ -13,7 +13,6 @@ export const aristotleNature: RoadmapNode = {
       id: "aristotle-logic",
       title: "Categories and the Syllogism",
       minutes: 35,
-      access: "free",
       intro: [
         "Aristotle (384–322 BC) came to Plato's Academy at seventeen and stayed twenty years. He later tutored the young Alexander the Great and founded his own school at the Lyceum in Athens. His surviving works are dense lecture notes rather than polished dialogues; read them slowly, with a pencil.",
         "We start with the toolkit later editors collected as the *Organon*, 'the instrument'. The *Categories* sorts everything there is into ten kinds, with individual substances at the center. The *Prior Analytics* invents formal logic: valid argument as a matter of form, with letters standing in for terms.",
@@ -95,7 +94,6 @@ export const aristotleNature: RoadmapNode = {
       id: "aristotle-physics",
       title: "Physics II: Nature and the Four Causes",
       minutes: 35,
-      access: "free",
       intro: [
         "For Aristotle, nature (*physis*) is neither one underlying stuff, as for the Milesians, nor a realm of shadows, as in Plato's Cave. It is a source of change and rest inside things such as plants, animals and the elements themselves.",
         "*Physics* II explains what it is to explain something. There are four kinds of cause (*aitia*), four ways of answering the question 'why?'. And Aristotle defends the claim that nature acts for the sake of something, against Empedocles and the atomists, who thought chance and necessity were enough.",
@@ -168,7 +166,6 @@ export const aristotleNature: RoadmapNode = {
       id: "aristotle-de-anima",
       title: "De Anima: The Soul as Form of the Body",
       minutes: 40,
-      access: "pro",
       intro: [
         "What is the soul? In Plato's *Phaedo* it is a separate, immortal thing temporarily imprisoned in a body. Aristotle's answer is subtler: the soul is the form of a living body, its organization for living, as the shape stamped into wax is the form of the wax.",
         "Every living thing has a soul, plants included, and the soul's capacities stack up like a ladder: nutrition, then perception, then thought. Only intellect raises the old question of survival, in one of the most debated passages in philosophy.",

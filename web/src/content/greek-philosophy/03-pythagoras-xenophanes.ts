@@ -14,7 +14,6 @@ export const pythagorasXenophanes: RoadmapNode = {
       id: "pythagoreans",
       title: "Pythagoras and the Pythagoreans: Number and the Soul",
       minutes: 25,
-      access: "free",
       intro: [
         "Pythagoras of Samos (c. 570–490 BC) left Ionia for Croton in southern Italy, where he founded a community bound by rules about diet, silence and secrecy. He wrote nothing, and later admirers credited him with almost everything, including a theorem Babylonian mathematicians already knew. The first task is to separate early evidence from legend.",
         "Two ideas are well attested. The soul survives death and is reborn in other bodies, human and animal. And the order of the cosmos can be expressed in numbers, as the musical intervals can. Both run straight into Plato.",
@@ -90,7 +89,6 @@ export const pythagorasXenophanes: RoadmapNode = {
       id: "xenophanes",
       title: "Xenophanes: Gods Made in Our Image",
       minutes: 20,
-      access: "free",
       intro: [
         "Xenophanes of Colophon (c. 570–475 BC) left Ionia as a young man and spent the rest of a long life as a traveling poet. By his own count he had been tossing his thoughts up and down Greece for sixty-seven years (B8).",
         "His verses go after Homer and Hesiod. If there are gods, they cannot be thieves, adulterers and deceivers, and the very shape we give them betrays that we made them up. He then offers a new idea of god and one of the first statements of the limits of human knowledge.",

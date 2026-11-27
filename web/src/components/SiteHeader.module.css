@@ -54,7 +54,7 @@
   color: var(--text);
 }
 
-/* With more than one roadmap the links crowd the plan switch; "Roadmaps" still lists them all. */
+/* With more than one roadmap the links crowd the account buttons; "Roadmaps" still lists them all. */
 @media (max-width: 860px) {
   .trackLink {
     display: none;
@@ -109,42 +109,6 @@
   white-space: nowrap;
 }
 
-/* Plan preview switch (prototype only) */
-
-.preview {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 999px;
-  font-size: 12px;
-}
-
-.previewLabel {
-  padding: 0 6px 0 8px;
-  color: var(--text-faint);
-}
-
-.previewOption {
-  padding: 3px 11px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.previewOption[aria-pressed="true"] {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.previewOption[aria-pressed="true"][data-plan="pro"] {
-  background: var(--pro-bg);
-  color: var(--pro);
-}
-
 @media (max-width: 640px) {
   .inner {
     gap: 16px;
@@ -153,7 +117,6 @@
 
   /* The sign-in page links to sign-up, and "Sign out" shows who is signed in. */
   .nav,
-  .previewLabel,
   .signUp,
   .username {
     display: none;

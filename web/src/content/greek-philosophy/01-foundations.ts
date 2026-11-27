@@ -14,7 +14,6 @@ export const foundations: RoadmapNode = {
       id: "what-is-greek-philosophy",
       title: "What Was Greek Philosophy?",
       minutes: 25,
-      access: "free",
       intro: [
         "Greek philosophy runs for about a thousand years: from Thales of Miletus, said to have predicted the solar eclipse of 585 BC, to AD 529, when the emperor Justinian banned pagans from teaching, the date conventionally given for the closing of the Athenian schools. Its thinkers asked what the world is made of, what can be known and how a person should live, and they answered with arguments rather than appeals to tradition.",
         "This lesson is your map. The reading is the oldest surviving attempt to tell the history of philosophy as a whole, written some eight centuries after Thales. It sorts philosophers into schools and lines of teachers, and divides philosophy into physics, ethics and logic, categories you will meet again and again.",
@@ -91,7 +90,6 @@ export const foundations: RoadmapNode = {
       id: "hesiod-theogony",
       title: "Hesiod and the World Before Philosophy",
       minutes: 30,
-      access: "free",
       intro: [
         "Before anyone asked what the world is made of, Greeks asked where it came from, and Hesiod's *Theogony* (around 700 BC) gave the most influential answer: a family tree of gods, from Chaos and Earth down to the reign of Zeus. The poem explains the world through birth, marriage and violent succession.",
         "We read it as the baseline philosophy pushed against. Historians once described the change as a move 'from myth to logos', from story to reasoned account. The slogan is too neat: early philosophers kept gods, wrote in verse and borrowed Hesiod's questions. But they changed what counts as an answer, and seeing what they kept makes it clearer what they changed.",

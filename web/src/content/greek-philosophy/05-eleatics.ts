@@ -14,7 +14,6 @@ export const eleatics: RoadmapNode = {
       id: "parmenides",
       title: "Parmenides: The Way of Truth",
       minutes: 30,
-      access: "free",
       intro: [
         "Parmenides of Elea (born around 515 BC) wrote a poem in hexameters, the meter of Homer. A young man rides a chariot to an unnamed goddess, who promises to teach him both 'the unshaken heart of well-rounded truth' and the opinions of mortals, 'in which there is no true trust'.",
         "The truth turns out to be a ruthless argument. You can think and speak only of what is; what is not cannot be thought. It follows that coming to be, perishing, change and plurality are all impossible. Almost every later Greek philosopher had to answer him.",
@@ -103,7 +102,6 @@ export const eleatics: RoadmapNode = {
       id: "zeno",
       title: "Zeno's Paradoxes",
       minutes: 25,
-      access: "free",
       intro: [
         "Zeno of Elea, Parmenides' younger associate, wrote a book of arguments meant to show that common sense is in worse trouble than Parmenides: if there are many things, or if anything moves, contradictions follow.",
         "His paradoxes of motion (the racecourse, Achilles and the tortoise, the arrow and the moving rows) survive mainly in Aristotle's attempts to refute them. They have shaped thinking about infinity, space and time ever since.",

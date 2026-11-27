@@ -2,16 +2,13 @@
  * Content model for LeetLit roadmaps.
  *
  * Content is static and versioned with the code. Everything a learner owns
- * (progress, notes, subscription) lives elsewhere and points at content by id,
+ * (progress, notes) lives elsewhere and points at content by id,
  * so lesson and node ids must never change once published.
  *
  * Text fields support two pieces of inline markup: *italic* and **bold**.
  */
 
 export type Discipline = "philosophy" | "literature" | "art";
-
-/** Who can open a lesson's full content. Enforced on the server in the lesson route. */
-export type Access = "free" | "pro";
 
 export interface Translation {
   translator: string;
@@ -45,7 +42,7 @@ export interface Companion {
 /**
  * A lesson's reading text, built by `npm run readings` from the downloaded
  * sources (see web/sources/) into src/content/readings/<lessonId>.json.
- * It is loaded on the server, after the access check, never imported.
+ * It is loaded on the server, never imported.
  */
 export interface ReadingText {
   sources: ReadingSource[];
@@ -103,7 +100,6 @@ export interface Lesson {
   id: string;
   title: string;
   minutes: number;
-  access: Access;
   /** A short introduction, one string per paragraph. */
   intro: string[];
   reading: Reading;

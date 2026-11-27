@@ -14,7 +14,6 @@ export const sophists: RoadmapNode = {
       id: "protagoras",
       title: "Protagoras: Man the Measure",
       minutes: 30,
-      access: "free",
       intro: [
         "Protagoras of Abdera (c. 490–420 BC) was the most famous of the sophists, professional teachers who promised to make young men excellent (*aretē*) at speaking and at managing their households and their city. His book *Truth* opened with the most quoted sentence in the history of relativism: 'Of all things the measure is a human being: of the things that are, that they are, and of the things that are not, that they are not.'",
         "This lesson reads that sentence, his agnosticism about the gods, and Plato's two portraits of him: the target of a famous refutation in the *Theaetetus*, and a thoughtful defender of democracy in the *Protagoras*.",
@@ -99,7 +98,6 @@ export const sophists: RoadmapNode = {
       id: "gorgias",
       title: "Gorgias: The Power of Speech",
       minutes: 25,
-      access: "free",
       intro: [
         "Gorgias of Leontini (c. 485–380 BC) came to Athens in 427 BC as an ambassador from Sicily and dazzled the assembly with his style. He claimed to teach not virtue but the power of speech: the ability to persuade any audience of anything.",
         "Two works show his range. *On What Is Not* turns the Eleatics' methods against them to 'prove' that nothing exists. The *Encomium of Helen* defends the most blamed woman in Greek myth by arguing that persuasion is a force no one can resist, which raises a question that runs through Plato: if words can compel, who is responsible?",

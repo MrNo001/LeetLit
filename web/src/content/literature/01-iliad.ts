@@ -13,7 +13,6 @@ export const iliad: RoadmapNode = {
       id: "iliad-1",
       title: "Book 1: The Wrath of Achilles",
       minutes: 60,
-      access: "free",
       intro: [
         "The *Iliad* is the oldest work of Greek literature, and every great-books program reads it. St. John's College starts with it; Columbia and Yale now read the older *Epic of Gilgamesh* first, then Homer. It is a poem of some 15,700 lines about fifty days in the tenth year of the Trojan War. It does not tell the whole war. There is no judgment of Paris, no wooden horse and no fall of Troy. Its subject is announced in its first word, *mēnis*, wrath: the anger of Achilles, the best fighter of the Greeks, after a quarrel over honor with their commander, Agamemnon, and the deaths that anger causes.",
         "Nobody knows who Homer was. The Greeks imagined a blind poet from Ionia, on the coast of what is now Turkey. Modern scholars think the poem grew out of centuries of oral performance by singers who composed as they sang, and was written down in the late eighth or the seventh century BC. In the 1920s and 1930s Milman Parry showed how such poetry was made. It is built from stock phrases, such as 'swift-footed Achilles' and 'rosy-fingered Dawn', that fit the six-beat line of the meter, the dactylic hexameter, and let a singer compose at speed. You will meet these phrases again and again. They are not padding; they are the language the poem thinks in.",

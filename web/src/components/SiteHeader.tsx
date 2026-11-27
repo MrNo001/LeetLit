@@ -2,7 +2,6 @@ import Link from "next/link";
 import { tracks } from "@/content/tracks";
 import { signOut } from "@/lib/auth/actions";
 import { AuthLinks } from "./AuthLinks";
-import { PlanPreview } from "./PlanPreview";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader({ username }: { username: string | null }) {
@@ -24,7 +23,6 @@ export function SiteHeader({ username }: { username: string | null }) {
           ))}
         </nav>
         <div className={styles.account}>
-          <PlanPreview />
           {username ? (
             <>
               <span className={styles.username} title={`Signed in as ${username}`}>

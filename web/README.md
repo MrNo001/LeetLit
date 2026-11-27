@@ -53,9 +53,8 @@ src/
       private/            texts still in copyright (git-ignored)
   lib/
     curriculum.ts         lookups, ordering, client-safe summaries
-    plan.ts               plans and access rules
     readings.ts           loads a lesson's text on the server
-    viewer.ts             who is viewing: the signed-in user and their plan
+    viewer.ts             who is viewing: the signed-in user, or a guest
     db.ts                 the SQLite database and its tables
     auth/                 passwords, sessions, sign-up/sign-in actions
     progress/store.ts     progress in the browser (guests) or the account
@@ -82,24 +81,16 @@ sources/
 - **Build-time checks.** `tracks.ts` stops the build if a lesson id appears twice or a `requires` entry points to a topic that doesn't exist.
 - **What reaches the browser.** Client components receive only lesson summaries (`summarizeNodes`), never full lesson bodies.
 
-## Accounts and subscriptions
+## Accounts
 
-Accounts are built; subscriptions are not yet.
+Every lesson is open to everyone. An account only keeps a learner's progress, so it follows them to any device.
 
 - **Accounts.**
   - Sign up with a username and password. Usernames are 3–24 letters, numbers, `_` or `-`, and are unique in any letter case. Passwords are at least 8 characters.
   - Passwords are hashed with scrypt (`src/lib/auth/password.ts`). Each hash records its cost settings, so they can be raised later.
   - A session is a random token in an httpOnly, SameSite=Lax cookie (`leetlit-session`), valid for 30 days. The database stores only a SHA-256 of the token. Signing out deletes the session.
 - **Viewer.**
-  - `getViewer()` in `src/lib/viewer.ts` returns the signed-in user (or null) and the plan. The root layout calls it, so every page renders per request.
-  - It is also where the subscription will be looked up, for example from a `subscriptions` table that Stripe webhooks keep current.
-- **Gating.**
-  - Every lesson has `access: "free" | "pro"`, and the lesson route checks `canAccess()` on the server.
-  - For a locked lesson, the breakdown and questions are never sent to the browser. The paywall receives only their counts.
-  - The introduction and reading details stay visible as a preview.
-- **Plan preview (prototype only).**
-  - The Free/Pro switch in the header sets the `leetlit-plan-preview` cookie, so you can see both states.
-  - Remove it once real plans exist: a plan must never come from the browser.
+  - `getViewer()` in `src/lib/viewer.ts` returns the signed-in user, or null for a guest. The root layout calls it, so every page renders per request.
 - **Progress.**
   - Guests' progress is saved in `localStorage`; signed-in learners' progress is saved to their account through `/api/progress`. Both sit behind the `ProgressStore` interface, and `ProgressProvider` picks one from the session.
   - On sign-up or sign-in, lessons a guest completed in that browser are added to the account and cleared from the browser.
@@ -108,24 +99,18 @@ Accounts are built; subscriptions are not yet.
   - `users`: id, username, password hash
   - `sessions`: token hash, user, expiry
   - `lesson_progress`: user, lesson id, completed at
-  - Still to add: `subscriptions` (user, plan, status, period end, Stripe ids).
   - Content stays in code; user data refers to it by id.
-- **Texts.**
-  - A lesson's text is read from disk on the server (`src/lib/readings.ts`), and only for a viewer who can open the lesson.
-  - A locked lesson says its text is part of Pro, and nothing from the text reaches the browser.
-  - Texts still in copyright are built into `src/content/readings/private/`, which git ignores. Licensed translations, once there are any, should be loaded the same way.
+
+## Texts
+
+- A lesson's text is read from disk on the server (`src/lib/readings.ts`) when the lesson page renders.
+- Texts still in copyright are built into `src/content/readings/private/`, which git ignores. Licensed translations, once there are any, should be loaded the same way.
 
 ## Known gaps
 
 - Accounts are deliberately minimal: there is no rate limit on sign-in attempts, and no way yet to change a password, recover an account or delete one.
-
 - Three lessons use translations still in US copyright (Shorey's *Republic* VI–X, 1935, and J. A. Smith's *De Anima*, 1931). They are for private study only, and must be replaced or licensed before launch. See `sources/README.md`.
 - The *Iliad* text is Perseus's lightly modernized version of Murray's 1924 Loeb translation ("you" for "ye"). Murray's original is public domain; Perseus publishes its version under CC BY-SA 4.0. Confirm the terms before launch, or switch to the 1924 wording. See `sources/README.md`.
 - Some passages are LeetLit's own translations from the Greek, made where no public-domain English version could be found. A classicist should check them.
 - Copyright status for translations is given for the United States only.
 - Lesson content is a first draft. Before launch, an editor should check summaries and locators against the texts.
-- The four Pro lessons are examples to show gating:
-  - Republic VIII–X: Decline, Happiness and the Myth of Er
-  - De Anima: The Soul as Form of the Body
-  - Contemplation and the Political Animal
-  - Sextus Empiricus: The Skeptic Way

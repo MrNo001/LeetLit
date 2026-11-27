@@ -10,15 +10,6 @@ const stroke = {
   "aria-hidden": true,
 } as const;
 
-export function LockIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" width="12" height="12" strokeWidth={1.6} {...stroke} {...props}>
-      <rect x="3" y="7" width="10" height="7" rx="1.5" />
-      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-    </svg>
-  );
-}
-
 export function CheckIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 16 16" width="12" height="12" strokeWidth={2.2} {...stroke} {...props}>

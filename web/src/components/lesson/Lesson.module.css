@@ -91,10 +91,6 @@
   color: var(--success-ink);
 }
 
-.sidebarLock {
-  color: var(--pro);
-}
-
 /* Center: the lesson */
 
 .article {
@@ -719,50 +715,6 @@
   color: var(--accent);
 }
 
-/* Paywall for Pro lessons */
-
-.paywall {
-  margin-top: 40px;
-  padding: 32px;
-  scroll-margin-top: calc(var(--header-h) + 16px);
-  background:
-    linear-gradient(180deg, var(--pro-bg), transparent 70%),
-    var(--surface);
-  border: 1px solid var(--pro-border);
-  border-radius: var(--radius);
-  text-align: center;
-}
-
-.paywall p {
-  max-width: 460px;
-  margin: 10px auto 0;
-  color: var(--text-muted);
-}
-
-.paywall :global(.btn) {
-  margin-top: 20px;
-}
-
-.paywallIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--pro-bg);
-  color: var(--pro);
-}
-
-.paywallTitle {
-  margin-top: 12px;
-  font-size: 24px;
-}
-
-.paywall .paywallHint {
-  font-size: 13px;
-  color: var(--text-faint);
-}
-
 /* Footer: completion and navigation */
 
 .footer {
@@ -923,9 +875,5 @@
 
   .pagerNext {
     grid-column: auto;
-  }
-
-  .paywall {
-    padding: 24px 18px;
   }
 }

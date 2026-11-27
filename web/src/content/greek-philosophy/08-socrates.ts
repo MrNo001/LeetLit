@@ -16,7 +16,6 @@ export const socrates: RoadmapNode = {
       id: "euthyphro",
       title: "Euthyphro: What Is Piety?",
       minutes: 40,
-      access: "free",
       intro: [
         "Socrates is on his way to answer the charges that will lead to his execution when he meets Euthyphro, a self-assured religious expert who is prosecuting his own father for the death of a laborer. If anyone knows what piety is, Euthyphro does. Over five attempts at a definition, Socrates shows that he does not.",
         "The dialogue is the clearest example of Socrates' method, the *elenchus* or cross-examination: ask for a definition, draw out its consequences, and show that it conflicts with something else the speaker believes.",
@@ -83,7 +82,6 @@ export const socrates: RoadmapNode = {
       id: "apology",
       title: "Apology: The Examined Life",
       minutes: 50,
-      access: "free",
       intro: [
         "In 399 BC Socrates, then seventy, stood before a jury of 501 Athenians on charges of corrupting the young and not believing in the gods of the city. The *Apology* (from the Greek *apologia*, 'defense speech') is Plato's version of what he said. Plato was in the audience.",
         "It is not an apology in the modern sense. Socrates explains why he has spent his life questioning people, refuses to stop, and accepts death rather than give up philosophy. It contains the most famous sentence on this roadmap: the unexamined life is not worth living.",
@@ -155,7 +153,6 @@ export const socrates: RoadmapNode = {
       id: "crito",
       title: "Crito: Should Socrates Escape?",
       minutes: 30,
-      access: "free",
       intro: [
         "Socrates sits in prison awaiting execution. His old friend Crito arrives before dawn with everything arranged: guards bribed, money ready, a refuge in Thessaly. Socrates will go only if escaping is just.",
         "The dialogue builds his answer in two stages: first the principle that one must never do wrong, not even in return for a wrong; then a speech in the voice of the Laws of Athens, who argue that escaping would break an agreement Socrates has kept all his life. It is one of the first arguments in political philosophy about why we should obey the law.",

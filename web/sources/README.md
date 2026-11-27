@@ -15,7 +15,7 @@ The downloaded files are git-ignored; `catalog.mjs` records where each one came 
 1. **Catalog.** `catalog.mjs` lists each source: its file, download URL, translator, year and copyright status.
 2. **Parsers.** `scripts/readings/parsers.mjs` turns each format into one document shape: paragraphs of text with marks at the reference points (see `scripts/readings/doc.mjs`).
 3. **Recipes.** `scripts/readings/recipes/` has one file per topic. A recipe says which passages a lesson shows and where each breakdown part begins.
-4. **Output.** `scripts/build-readings.mjs` writes `src/content/readings/<lessonId>.json`. The lesson page loads that file on the server, after the access check.
+4. **Output.** `scripts/build-readings.mjs` writes `src/content/readings/<lessonId>.json`. The lesson page loads that file on the server.
 
 The build stops a lesson with an error if a mark or phrase isn't found, a fix matches nothing, a breakdown part has no place in the text, or a passage from a new source has no title.
 

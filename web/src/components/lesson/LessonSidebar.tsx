@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckIcon, LockIcon } from "@/components/Icons";
+import { CheckIcon } from "@/components/Icons";
 import { useProgress } from "@/components/ProgressProvider";
 import type { LessonSummary } from "@/lib/curriculum";
 import styles from "./Lesson.module.css";
@@ -41,12 +41,6 @@ export function LessonSidebar({ trackId, trackTitle, nodeId, nodeTitle, nodeEra,
                   {done ? <CheckIcon /> : i + 1}
                 </span>
                 <span>{lesson.title}</span>
-                {lesson.access === "pro" && (
-                  <>
-                    <LockIcon className={styles.sidebarLock} />
-                    <span className="sr-only">(Pro)</span>
-                  </>
-                )}
               </Link>
             </li>
           );

@@ -14,7 +14,6 @@ export const hellenistic: RoadmapNode = {
       id: "epicurus",
       title: "Epicurus: Pleasure and the Fear of Death",
       minutes: 30,
-      access: "free",
       intro: [
         "Epicurus (341–270 BC) founded his school in a garden in Athens, open to women and to slaves. Building on Democritus' atoms, he taught that the gods do not interfere with the world and that the soul dissolves at death, and he drew a startling conclusion: there is nothing to fear.",
         "His goal was *ataraxia*, freedom from disturbance. The *Letter to Menoeceus*, preserved by Diogenes Laertius, compresses his whole ethics into a few pages.",
@@ -92,7 +91,6 @@ export const hellenistic: RoadmapNode = {
       id: "epictetus",
       title: "Epictetus: What Is Up to Us",
       minutes: 30,
-      access: "free",
       intro: [
         "Stoicism was founded in Athens around 300 BC by Zeno of Citium, who taught in the Painted Stoa, the porch that gave the school its name. Its best-known teacher in the Roman era, Epictetus (c. AD 50–135), was born a slave.",
         "Epictetus wrote nothing. His student Arrian recorded his lectures and condensed them into the *Handbook* (*Enchiridion*), a manual for living that begins with a single distinction: some things are up to us and some are not. Much of Stoic ethics follows from taking that distinction seriously.",
@@ -168,7 +166,6 @@ export const hellenistic: RoadmapNode = {
       id: "sextus-empiricus",
       title: "Sextus Empiricus: The Skeptic Way",
       minutes: 35,
-      access: "pro",
       intro: [
         "Pyrrho of Elis (c. 360–270 BC), who traveled to India with Alexander's army, wrote nothing but left a legend of perfect calm. Some five centuries later the doctor Sextus Empiricus (around AD 200) set down the method of Pyrrhonian skepticism: for every argument, find an equally strong argument against it, suspend judgment, and tranquility follows 'as a shadow follows a body'.",
         "The *Outlines of Pyrrhonism* is the fullest surviving account of ancient skepticism. Its rediscovery in the sixteenth century fed directly into Montaigne and Descartes, which makes it a natural bridge out of ancient philosophy.",

@@ -25,7 +25,6 @@ export const heraclitus: RoadmapNode = {
       id: "heraclitus-logos",
       title: "Heraclitus: The Logos and the Unity of Opposites",
       minutes: 25,
-      access: "free",
       intro: [
         "Heraclitus of Ephesus (active around 500 BC) wrote a book of compressed, paradoxical sayings, of which about 130 survive. Ancient readers called him 'the obscure'. His complaint against humanity is that people meet the truth every day and still fail to grasp it.",
         "That truth is the *logos*: the account, measure or structure by which everything happens. It shows that opposites such as day and night, up and down, living and dead belong together as one. Read the fragments slowly, one at a time; they were written to be puzzled over.",
@@ -94,7 +93,6 @@ export const heraclitus: RoadmapNode = {
       id: "heraclitus-flux",
       title: "Heraclitus: Fire, Rivers and the Soul",
       minutes: 20,
-      access: "free",
       intro: [
         "The idea most often linked to Heraclitus, that 'everything flows' (*panta rhei*), appears in no surviving fragment; it comes from Plato and later summaries. What the fragments say is subtler: the cosmos is an ever-living fire that kindles and goes out in measures, a river stays the same because its waters change, and the soul is a fiery, deepening thing that thrives when it is dry.",
         "This lesson separates Heraclitus from the 'Heracliteans' of Plato's day, who took him to mean that nothing is ever stable enough to be known.",

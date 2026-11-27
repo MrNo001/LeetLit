@@ -14,7 +14,6 @@ export const platoKnowledge: RoadmapNode = {
       id: "meno",
       title: "Meno: Can Virtue Be Taught?",
       minutes: 50,
-      access: "free",
       intro: [
         "Meno, a rich young Thessalian, opens with a blunt question: can virtue be taught, or does it come by practice, by nature or in some other way? Socrates says he cannot answer without first knowing what virtue is, and the search for a definition stalls.",
         "Then Meno raises a paradox that threatens all inquiry: how can you look for something if you do not already know what it is? Plato's reply, the theory of recollection, is demonstrated live on an untaught slave boy doing geometry. The dialogue ends with the first clear distinction between knowledge and true belief.",
@@ -92,7 +91,6 @@ export const platoKnowledge: RoadmapNode = {
       id: "phaedo",
       title: "Phaedo: The Soul and Its Immortality",
       minutes: 75,
-      access: "free",
       intro: [
         "On his last day, in prison, Socrates spends hours arguing that the soul is immortal, then drinks the hemlock. The *Phaedo*, narrated by an eyewitness, is both a philosophical treatise and one of the most moving death scenes in literature.",
         "Its arguments introduce the theory of Forms: Equality itself, Beauty itself and the Good itself, unchanging realities grasped by thought rather than by the senses. Read the arguments critically; Socrates' friends do, and he welcomes it.",

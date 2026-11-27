@@ -27,8 +27,7 @@ export default async function HomePage() {
               "Progress is saved to your account."
             ) : (
               <>
-                Free to start. Progress is saved in this browser, or <Link href="/signup">sign up</Link> to keep it on
-                any device.
+                Progress is saved in this browser, or <Link href="/signup">sign up</Link> to keep it on any device.
               </>
             )}
           </span>

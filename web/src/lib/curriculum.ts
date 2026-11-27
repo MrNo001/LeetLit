@@ -1,5 +1,5 @@
 import { tracks } from "@/content/tracks";
-import type { Access, Lesson, RoadmapNode, Track } from "@/content/types";
+import type { Lesson, RoadmapNode, Track } from "@/content/types";
 
 export function getTrack(trackId: string): Track | undefined {
   return tracks.find((track) => track.id === trackId);
@@ -58,7 +58,6 @@ export interface LessonSummary {
   id: string;
   title: string;
   minutes: number;
-  access: Access;
   /** "Author · Work", with inline markup. */
   reading: string;
 }
@@ -78,7 +77,6 @@ export function summarizeLesson(lesson: Lesson): LessonSummary {
     id: lesson.id,
     title: lesson.title,
     minutes: lesson.minutes,
-    access: lesson.access,
     reading: `${lesson.reading.author} · ${lesson.reading.work}`,
   };
 }

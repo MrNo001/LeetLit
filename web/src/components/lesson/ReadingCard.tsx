@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookIcon, LockIcon, TreeIcon } from "@/components/Icons";
+import { BookIcon, TreeIcon } from "@/components/Icons";
 import { Inline } from "@/components/Prose";
 import type { Reading, ReadingSource } from "@/content/types";
 import styles from "./Lesson.module.css";
@@ -8,15 +8,15 @@ const SKELETON_LINES = [92, 100, 96, 88, 98, 61];
 
 /**
  * What the reading is and where to find it. The text itself, when there is one,
- * follows the card (see ReadingText); `text` says whether it is shown, locked or not ready.
+ * follows the card (see ReadingText); without it, the card says the text is coming.
  */
 export function ReadingCard({
   reading,
-  text,
+  hasText,
   shown = [],
 }: {
   reading: Reading;
-  text: "shown" | "locked" | "missing";
+  hasText: boolean;
   shown?: ReadingSource[];
 }) {
   return (
@@ -66,19 +66,7 @@ export function ReadingCard({
         </Link>
       ))}
 
-      {text === "locked" && (
-        <div className={styles.placeholder} role="note">
-          <p className={styles.placeholderTitle}>
-            <LockIcon /> The text is part of Pro
-          </p>
-          <p>
-            Pro lessons include the full text, with its reference numbers in the margin and each part of the breakdown
-            marked where it begins. The translations below are all published, so you can also read it in one of them.
-          </p>
-        </div>
-      )}
-
-      {text === "missing" && (
+      {!hasText && (
         <div className={styles.placeholder} role="note">
           <p className={styles.placeholderTitle}>Reading text coming soon</p>
           <p>

@@ -14,7 +14,6 @@ export const pluralistsAtomists: RoadmapNode = {
       id: "empedocles-anaxagoras",
       title: "Empedocles and Anaxagoras: Mixture and Mind",
       minutes: 30,
-      access: "free",
       intro: [
         "Empedocles of Acragas and Anaxagoras of Clazomenae both accepted Parmenides' rule that nothing comes from nothing and nothing passes into nothing. What we call birth and death, they argued, is only the mixing and separating of ingredients that are themselves eternal.",
         "Empedocles posited four 'roots' (earth, water, air and fire) moved by two forces, Love and Strife. Anaxagoras posited countless ingredients, a portion of everything in everything, set in motion by Mind (*nous*). Socrates, Plato tells us, read Anaxagoras with excitement and was bitterly disappointed.",
@@ -99,7 +98,6 @@ export const pluralistsAtomists: RoadmapNode = {
       id: "atomists",
       title: "Leucippus and Democritus: Atoms and the Void",
       minutes: 25,
-      access: "free",
       intro: [
         "Leucippus and his pupil Democritus of Abdera (c. 460–370 BC) gave the most radical answer to Parmenides. What is, is real, but it is broken into countless tiny, solid bodies that cannot be cut: atoms (*atomos*, 'uncuttable'). What is not is real too: the void through which the atoms move.",
         "Every quality we perceive, from color to taste to warmth, results from atoms of different shapes, arrangements and positions. Democritus also wrote widely on ethics, recommending a cheerful, moderate life. A century later Epicurus will build a whole philosophy on this foundation.",

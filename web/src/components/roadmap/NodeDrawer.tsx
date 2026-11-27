@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { AccessBadge, ProgressBar } from "@/components/Badges";
+import { ProgressBar } from "@/components/Badges";
 import { CloseIcon } from "@/components/Icons";
 import { Inline } from "@/components/Prose";
 import { useProgress } from "@/components/ProgressProvider";
@@ -108,7 +108,6 @@ export function NodeDrawer({ trackId, node, prerequisites, onClose, onSelect }: 
                   </span>
                 </div>
                 <div className={styles.lessonSide}>
-                  <AccessBadge access={lesson.access} />
                   <span>{lesson.minutes} min</span>
                 </div>
               </li>

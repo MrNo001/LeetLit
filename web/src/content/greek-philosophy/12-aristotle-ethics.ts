@@ -14,7 +14,6 @@ export const aristotleEthics: RoadmapNode = {
       id: "ethics-happiness",
       title: "Nicomachean Ethics I: Happiness and the Human Function",
       minutes: 40,
-      access: "free",
       intro: [
         "Every action aims at some good. If there is one good we want for its own sake, and everything else for the sake of it, then knowing it would be like an archer having a target to aim at. Everyone agrees on its name, *eudaimonia*: happiness, flourishing, living well. They disagree about what it is.",
         "Book I of the *Nicomachean Ethics* argues that the answer can be found by asking what the distinctive function of a human being is. Its method matters as much as its conclusion: start from what people already believe, and expect only as much precision as the subject allows.",
@@ -88,7 +87,6 @@ export const aristotleEthics: RoadmapNode = {
       id: "ethics-virtue",
       title: "Nicomachean Ethics II–III: Virtue and the Mean",
       minutes: 45,
-      access: "free",
       intro: [
         "How do we become good? Not by learning a theory, says Aristotle, but by practice: we become just by doing just acts, as we become builders by building.",
         "Book II defines virtue of character as a settled state that lies in a mean between excess and deficiency, as courage lies between rashness and cowardice. Book III asks when we are responsible for what we do, and argues that we are responsible even for the characters our actions have formed.",
@@ -154,7 +152,6 @@ export const aristotleEthics: RoadmapNode = {
       id: "contemplation-and-the-city",
       title: "Contemplation and the Political Animal",
       minutes: 45,
-      access: "pro",
       intro: [
         "The *Ethics* ends where the *Republic* began, with the relation between the good person and the good city. Book X argues that the happiest life is one of contemplation, the activity of our most divine part, while the life of practical virtue is happy 'in a secondary way'.",
         "The last chapter hands the reader on to politics, and the *Politics* opens by arguing that the city exists by nature, because a human being is by nature a political animal. It also contains one of philosophy's darkest arguments, the defense of natural slavery, which we read critically.",
