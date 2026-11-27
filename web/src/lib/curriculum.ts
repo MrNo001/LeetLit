@@ -20,6 +20,13 @@ export function orderedLessons(track: Track): LessonEntry[] {
   return orderedNodes(track).flatMap((node) => node.lessons.map((lesson) => ({ node, lesson })));
 }
 
+const lessonIds = new Set(tracks.flatMap((track) => track.nodes.flatMap((node) => node.lessons.map((lesson) => lesson.id))));
+
+/** Whether this is the id of a lesson on any track. */
+export function isLessonId(value: unknown): value is string {
+  return typeof value === "string" && lessonIds.has(value);
+}
+
 export function findLesson(track: Track, lessonId: string) {
   const entries = orderedLessons(track);
   const index = entries.findIndex((entry) => entry.lesson.id === lessonId);

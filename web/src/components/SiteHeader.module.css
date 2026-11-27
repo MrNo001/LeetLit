@@ -68,17 +68,45 @@
   margin-left: auto;
 }
 
-.signIn {
+.account form {
+  display: contents;
+}
+
+.accountButton,
+.signUp {
   padding: 6px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: transparent;
   font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.signIn:disabled {
-  color: var(--text-faint);
-  cursor: not-allowed;
+.accountButton:hover {
+  border-color: var(--accent);
+}
+
+.signUp {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.signUp:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.username {
+  max-width: 160px;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Plan preview switch (prototype only) */
@@ -123,8 +151,11 @@
     padding: 0 16px;
   }
 
+  /* The sign-in page links to sign-up, and "Sign out" shows who is signed in. */
   .nav,
-  .previewLabel {
+  .previewLabel,
+  .signUp,
+  .username {
     display: none;
   }
 }

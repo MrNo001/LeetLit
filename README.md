@@ -15,7 +15,7 @@ The prototype has two roadmaps:
 
 ## Run it
 
-Requires Node 20.9 or newer.
+Requires Node 22.13 or newer.
 
 ```bash
 cd web

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { TrackProgress } from "@/components/TrackProgress";
 import { tracks, upcomingTracks } from "@/content/tracks";
 import { statsLine, trackStats } from "@/lib/curriculum";
+import { getViewer } from "@/lib/viewer";
 import styles from "./home.module.css";
 
-export default function HomePage() {
+export default async function HomePage() {
   const [firstTrack] = tracks;
+  const { user } = await getViewer();
 
   return (
     <>
@@ -20,7 +22,16 @@ export default function HomePage() {
           <Link href={`/tracks/${firstTrack.id}`} className="btn btn-primary">
             Start with {firstTrack.title} →
           </Link>
-          <span className={styles.note}>Free to start. Progress is saved in this browser.</span>
+          <span className={styles.note}>
+            {user ? (
+              "Progress is saved to your account."
+            ) : (
+              <>
+                Free to start. Progress is saved in this browser, or <Link href="/signup">sign up</Link> to keep it on
+                any device.
+              </>
+            )}
+          </span>
         </div>
       </section>
 

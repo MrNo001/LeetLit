@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { localProgressStore, type ProgressStore } from "@/lib/progress/store";
+import { accountProgressStore, claimGuestProgress, localProgressStore } from "@/lib/progress/store";
 
 interface ProgressContextValue {
   /** False until saved progress has loaded in the browser. */
@@ -13,37 +13,42 @@ interface ProgressContextValue {
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
-export function ProgressProvider({
-  children,
-  store = localProgressStore,
-}: {
-  children: ReactNode;
-  store?: ProgressStore;
-}) {
+export function ProgressProvider({ children, userId }: { children: ReactNode; userId: string | null }) {
+  // Guests keep progress in this browser; signed-in learners keep it in their account.
+  const store = userId ? accountProgressStore : localProgressStore;
   const [completed, setCompleted] = useState<ReadonlySet<string>>(() => new Set());
   const [ready, setReady] = useState(false);
 
+  // Reloads whenever the learner signs in or out.
   useEffect(() => {
     let cancelled = false;
-    store.list().then((ids) => {
+    setReady(false);
+    (async () => {
+      if (userId) await claimGuestProgress();
+      const ids = await store.list();
       if (cancelled) return;
       setCompleted(new Set(ids));
       setReady(true);
-    });
+    })().catch((error: unknown) => console.error("Couldn't load progress", error));
     return () => {
       cancelled = true;
     };
-  }, [store]);
+  }, [store, userId]);
 
   const setComplete = useCallback(
     (lessonId: string, done: boolean) => {
-      setCompleted((previous) => {
-        const next = new Set(previous);
-        if (done) next.add(lessonId);
-        else next.delete(lessonId);
-        return next;
+      const apply = (value: boolean) =>
+        setCompleted((previous) => {
+          const next = new Set(previous);
+          if (value) next.add(lessonId);
+          else next.delete(lessonId);
+          return next;
+        });
+      apply(done);
+      store.setCompleted(lessonId, done).catch((error: unknown) => {
+        console.error("Couldn't save progress", error);
+        apply(!done); // undo, so the page doesn't show progress that wasn't saved
       });
-      void store.setCompleted(lessonId, done);
     },
     [store],
   );

@@ -25,6 +25,9 @@
   --pro: #b79bff;
   --pro-bg: rgba(183, 155, 255, 0.12);
   --pro-border: rgba(183, 155, 255, 0.35);
+  --danger: #f2a093;
+  --danger-bg: rgba(235, 110, 90, 0.12);
+  --danger-border: rgba(235, 110, 90, 0.35);
 
   --radius: 10px;
   --header-h: 60px;

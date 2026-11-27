@@ -4,3 +4,6 @@
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# User data (accounts, sessions, progress): see LEETLIT_DATA_DIR in README.md
+/data/
